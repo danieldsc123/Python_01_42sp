@@ -21,19 +21,15 @@ class Plant():
 
 
 if __name__ == "__main__":
-    rose = Plant("Rose", 25.0, 30, 0.8)
-    tulip = Plant("Tulip", 18.5, 12, 0.5)
-    oak = Plant("Oak", 150.0, 365, 0.2)
-    sunflower = Plant("Sunflower", 45.0, 20, 1.1)
-    cactus = Plant("Cactus", 12.0, 180, 0.1)
+    plants = [
+        Plant("Rose", 25.0, 30, 0.8),
+        Plant("Oak", 200.0, 365, 0.2),
+        Plant("Cactus", 5.0, 90, 0.1),
+        Plant("Sunflower", 80.0, 45, 1.1),
+        Plant("Fern", 15.0, 120, 0.5),
+    ]
 
-    rose.show()
-    tulip.show()
-    oak.show()
-    sunflower.show()
-    cactus.show()
-
-    plants = [rose, tulip, oak, sunflower, cactus]
-
+    print("=== Plant Factory Output ===")
     for plant in plants:
+        print("Created:", end=" ")
         plant.show()

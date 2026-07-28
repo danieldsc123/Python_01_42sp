@@ -16,11 +16,15 @@ class Plant:
 
     def set_height(self, height: float) -> None:
         if height < 0:
+            print(f"{self.name}: Error, height can't be negative")
+            print("Height update rejected")
             return
         self._height = height
 
     def set_age(self, age: int) -> None:
         if age < 0:
+            print(f"{self.name}: Error, age can't be negative")
+            print("Age update rejected")
             return
         self._age = age
 
@@ -32,21 +36,20 @@ class Plant:
 
 
 if __name__ == "__main__":
-    plant = Plant("Rose", 25.0, 30, 0.8)
+    print("=== Garden Security System ===")
+    plant = Plant("Rose", 15.0, 10, 0.8)
 
     print("Plant created:", end=" ")
     plant.show()
 
-    plant.set_height(35.5)
-    print("Height updated:", end=" ")
-    print(f"{plant.get_height()}cm")
+    plant.set_height(25.0)
+    print(f"Height updated: {plant.get_height():g}cm")
 
-    plant.set_age(45)
-    print("Age updated:", end=" ")
-    print(f"{plant.get_age()} days")
+    plant.set_age(30)
+    print(f"Age updated: {plant.get_age()} days")
 
     plant.set_height(-10)
     plant.set_age(-5)
 
-    print("After invalid updates:", end=" ")
+    print("Current state:", end=" ")
     plant.show()
